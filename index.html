@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Alku Shop - Men's Fashion</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    
+
+<!-- HEADER -->
+<header class="header">
+
+    <div class="logo">
+        <span>Alku</span> Shop
+    </div>
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search men's products..."
+        >
+        <button onclick="searchProducts()">🔍</button>
+    </div>
+
+    <div class="header-actions">
+        <button onclick="openLogin()">👤 Login</button>
+
+        <button onclick="openCart()">
+            🛒 Cart
+            <span id="cartCount">0</span>
+        </button>
+    </div>
+
+</header>
+
+
+<!-- CATEGORY BAR -->
+<nav class="categories">
+
+    <button onclick="filterProducts('all')">All</button>
+
+    <button onclick="filterProducts('tshirt')">
+        T-Shirts
+    </button>
+
+    <button onclick="filterProducts('shirt')">
+        Shirts
+    </button>
+
+    <button onclick="filterProducts('jeans')">
+        Jeans
+    </button>
+
+    <button onclick="filterProducts('watch')">
+        Watches
+    </button>
+
+    <button onclick="filterProducts('shoes')">
+        Shoes
+    </button>
+
+    <button onclick="filterProducts('hoodie')">
+        Hoodies
+    </button>
+
+    <button onclick="filterProducts('accessories')">
+        Accessories
+        <button onclick="filterProducts('phone')">
+    📱 Phones
+</button>
+    </button>
+
+</nav>
+
+
+<!-- HERO -->
+<section class="hero">
+
+    <div class="hero-content">
+
+       <section class="banner-slider">
+
+    <div class="banner-track" id="bannerTrack">
+
+        <!-- BANNER 1 -->
+        <div class="banner-slide">
+            <img src="banner1.jpg.png" alt="AlkuShop Men's Fashion">
+        </div>
+
+        <!-- BANNER 2 -->
+        <div class="banner-slide">
+            <img src="banner2.jpg.png" alt="AlkuShop Mega Sale">
+        </div>
+
+    </div>
+
+    
+
+    <!-- DOTS -->
+    <div class="banner-dots">
+        <button class="banner-dot active" onclick="goToBanner(0)"></button>
+        <button class="banner-dot" onclick="goToBanner(1)"></button>
+    </div>
+
+</section>
+
+        <p>
+            Trending fashion for boys & men
+        </p>
+
+        <button onclick="filterProducts('all')">
+            Shop Now →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- PRODUCTS -->
+<section class="products-section">
+
+    <div class="section-heading">
+
+        <div>
+            <h2>Men's Fashion</h2>
+            <p>Trending products just for you</p>
+        </div>
+
+        <select id="sortProducts" onchange="sortProducts()">
+            <option value="default">Sort By</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+        </select>
+
+    </div>
+
+
+    <div id="productGrid" class="product-grid"></div>
+
+</section>
+
+
+<!-- CART -->
+<div id="cartOverlay" class="overlay">
+
+    <div class="cart-box">
+
+        <button class="close-btn" onclick="closeCart()">✕</button>
+
+        <h2>🛒 Your Cart</h2>
+
+        <div id="cartItems"></div>
+
+        <div class="cart-total">
+            <span>Total</span>
+            <strong>₹<span id="cartTotal">0</span></strong>
+        </div>
+
+        <button class="checkout-btn" onclick="checkout()">
+            Proceed to Checkout
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- LOGIN -->
+<div id="loginOverlay" class="overlay">
+
+    <div class="login-box">
+
+        <button class="close-btn" onclick="closeLogin()">✕</button>
+
+        <h2>Welcome Back 👋</h2>
+
+        <p>Login to continue shopping</p>
+
+        <input
+            type="text"
+            id="username"
+            placeholder="Username"
+        >
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Password"
+        >
+
+        <button onclick="loginUser()">
+            Login
+        </button>
+
+        <p id="loginMessage"></p>
+
+    </div>
+
+</div>
+
+
+<!-- CHECKOUT -->
+<div id="checkoutOverlay" class="overlay">
+
+    <div class="checkout-box">
+
+        <button class="close-btn" onclick="closeCheckout()">✕</button>
+
+        <h2>📦 Checkout</h2>
+
+        <input
+            id="customerName"
+            type="text"
+            placeholder="Full Name"
+        >
+
+        <input
+            id="customerPhone"
+            type="tel"
+            placeholder="Mobile Number"
+        >
+
+        <textarea
+            id="customerAddress"
+            placeholder="Delivery Address"
+        ></textarea>
+
+        <select id="paymentMethod">
+
+            <option value="cod">
+                Cash on Delivery
+            </option>
+
+            <option value="online">
+                Online Payment
+            </option>
+
+        </select>
+
+        <button onclick="placeOrder()">
+            Place Order
+        </button>
+
+    </div>
+
+</div>
+
+
+<footer>
+
+    <h2>Alku Shop</h2>
+
+    <p>
+        Men's fashion • Affordable prices • Easy shopping
+    </p>
+
+    <p>
+        © 2026 Alku Shop
+    </p>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AlkuShop - Men's Fashion</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="top-header">
+
+    <div class="logo">
+        <span>Alku</span>Shop
+    </div>
+
+    <div class="search">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search men's fashion..."
+        >
+        <button onclick="searchProducts()">🔍</button>
+    </div>
+
+    <div class="header-buttons">
+
+        <button onclick="openLogin()">
+            👤 <span>Login</span>
+        </button>
+
+        <button onclick="openWishlist()">
+            ❤️ <span id="wishlistCount">0</span>
+        </button>
+
+        <button onclick="openCart()">
+            🛒 <span id="cartCount">0</span>
+        </button>
+
+    </div>
+
+</header>
+
+
+<nav class="category-bar">
+
+    <button onclick="filterProducts('all')">All</button>
+    <button onclick="filterProducts('tshirt')">T-Shirts</button>
+    <button onclick="filterProducts('shirt')">Shirts</button>
+    <button onclick="filterProducts('jeans')">Jeans</button>
+    <button onclick="filterProducts('watch')">Watches</button>
+    <button onclick="filterProducts('shoes')">Shoes</button>
+    <button onclick="filterProducts('hoodie')">Hoodies</button>
+    <button onclick="filterProducts('accessories')">Accessories</button>
+
+</nav>
+
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="sale-tag">
+            🔥 MEGA MEN'S SALE
+        </div>
+
+        <h1>
+            Upgrade Your
+            <span>Style</span>
+        </h1>
+
+        <p>
+            Trending fashion for boys & men
+        </p>
+
+        <button onclick="filterProducts('all')">
+            Shop Now →
+        </button>
+
+    </div>
+
+</section>
+
+
+<section class="products-section">
+
+    <div class="products-top">
+
+        <div>
+            <h2>Men's Fashion</h2>
+            <p id="productCount">50+ products</p>
+        </div>
+
+        <select id="sortSelect" onchange="sortProducts()">
+
+            <option value="default">
+                Sort By
+            </option>
+
+            <option value="low">
+                Price: Low to High
+            </option>
+
+            <option value="high">
+                Price: High to Low
+            </option>
+
+            <option value="rating">
+                Top Rated
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <div id="productGrid" class="product-grid"></div>
+
+</section>
+
+
+<!-- PRODUCT DETAILS -->
+
+<div id="productModal" class="modal">
+
+    <div class="modal-box product-details">
+
+        <button class="close" onclick="closeProduct()">✕</button>
+
+        <img id="detailImage">
+
+        <div class="detail-content">
+
+            <div class="detail-rating" id="detailRating"></div>
+
+            <h2 id="detailName"></h2>
+
+            <div class="detail-price">
+
+                <strong id="detailPrice"></strong>
+
+                <del id="detailOldPrice"></del>
+
+            </div>
+
+            <p id="detailDescription"></p>
+
+            <div class="size-title">
+                Select Size
+            </div>
+
+            <div class="sizes">
+
+                <button>S</button>
+                <button>M</button>
+                <button>L</button>
+                <button>XL</button>
+                <button>XXL</button>
+
+            </div>
+
+            <button
+                class="buy-button"
+                onclick="buyCurrentProduct()"
+            >
+                ⚡ Buy Now
+            </button>
+
+            <button
+                class="cart-button"
+                onclick="addCurrentToCart()"
+            >
+                🛒 Add to Cart
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- CART -->
+
+<div id="cartModal" class="modal">
+
+    <div class="side-box">
+
+        <button class="close" onclick="closeCart()">✕</button>
+
+        <h2>🛒 Shopping Cart</h2>
+
+        <div id="cartItems"></div>
+
+        <div class="cart-summary">
+
+            <div>
+                <span>Subtotal</span>
+                <strong>₹<span id="cartTotal">0</span></strong>
+            </div>
+
+            <div>
+                <span>Delivery</span>
+                <strong>FREE</strong>
+            </div>
+
+            <hr>
+
+            <div class="grand-total">
+                <span>Total</span>
+                <strong>₹<span id="grandTotal">0</span></strong>
+            </div>
+
+        </div>
+
+        <button
+            class="checkout-button"
+            onclick="openCheckout()"
+        >
+            Proceed to Checkout →
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- WISHLIST -->
+
+<div id="wishlistModal" class="modal">
+
+    <div class="side-box">
+
+        <button class="close" onclick="closeWishlist()">✕</button>
+
+        <h2>❤️ My Wishlist</h2>
+
+        <div id="wishlistItems"></div>
+
+    </div>
+
+</div>
+
+
+<!-- CHECKOUT -->
+
+<div id="checkoutModal" class="modal">
+
+    <div class="checkout-box">
+
+        <button class="close" onclick="closeCheckout()">✕</button>
+
+        <h2>📦 Checkout</h2>
+
+        <p class="checkout-subtitle">
+            Enter your delivery details
+        </p>
+
+        <input
+            id="customerName"
+            placeholder="Full Name"
+        >
+
+        <input
+            id="customerPhone"
+            placeholder="Mobile Number"
+            type="tel"
+        >
+
+        <textarea
+            id="customerAddress"
+            placeholder="Full Delivery Address"
+        ></textarea>
+
+        <select id="paymentMethod">
+
+            <option value="cod">
+                💵 Cash on Delivery
+            </option>
+
+            <option value="online">
+                💳 Online Payment
+            </option>
+
+        </select>
+
+        <button
+            class="place-order"
+            onclick="placeOrder()"
+        >
+            Place Order
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- LOGIN -->
+
+<div id="loginModal" class="modal">
+
+    <div class="login-box">
+
+        <button class="close" onclick="closeLogin()">✕</button>
+
+        <div class="login-logo">
+            A
+        </div>
+
+        <h2>Welcome to AlkuShop</h2>
+
+        <p>Login to continue shopping</p>
+
+        <input
+            id="loginName"
+            placeholder="Username"
+        >
+
+        <input
+            id="loginPassword"
+            type="password"
+            placeholder="Password"
+        >
+
+        <button onclick="loginUser()">
+            Login
+        </button>
+
+        <div id="loginMessage"></div>
+
+    </div>
+
+</div>
+
+
+<footer>
+
+    <h2>AlkuShop</h2>
+
+    <p>
+        Men's Fashion • Easy Shopping • Great Deals
+    </p>
+
+    <div class="footer-links">
+        About Us &nbsp; | &nbsp;
+        Contact &nbsp; | &nbsp;
+        Privacy &nbsp; | &nbsp;
+        Terms
+    </div>
+
+    <small>
+        © 2026 AlkuShop
+    </small>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
+```
